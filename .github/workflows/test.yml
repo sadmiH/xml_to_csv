@@ -1,0 +1,23 @@
+name: Pipeline de Test XML-CSV
+
+# Se déclenche automatiquement à chaque "git push"
+on: [push]
+
+jobs:
+  lancer-les-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Récupère votre code depuis GitHub
+      - name: Récupération du code
+        uses: actions/checkout@v4
+
+      # 2. Installe Python sur le serveur virtuel
+      - name: Installation de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # 3. Lance votre script de test
+      - name: Exécution du test unitaire
+        run: python test_convertisseur.py
